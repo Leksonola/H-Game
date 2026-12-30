@@ -33,6 +33,7 @@ spec:
         component: web
 
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: frontend
           image: leksonola/humor-game-frontend:v1

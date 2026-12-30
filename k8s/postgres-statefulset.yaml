@@ -41,9 +41,15 @@ spec:
         component: database
 
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: postgres
           image: postgres:15-alpine # PostgreSQL 15 (lightweight)
+          resources:
+            limits:
+              ephemeral-storage: "2Gi"
+            requests:
+              ephemeral-storage: "1Gi"
 
           # Alpine = smaller image, faster pulls
           # 15 = stable, widely supported version

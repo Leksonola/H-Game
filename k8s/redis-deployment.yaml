@@ -30,6 +30,7 @@ spec:
         app: redis # Label for this Pod
 
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: redis
           image: redis:7-alpine # Redis version 7 (small image)
