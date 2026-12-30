@@ -7,7 +7,7 @@ WORKDIR /app
 RUN apk add --no-cache curl
 
 # Copy source code
-COPY . .
+COPY src/ ./src/
 
 # Expose port for development server
 EXPOSE 3000

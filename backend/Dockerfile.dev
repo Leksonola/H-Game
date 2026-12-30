@@ -11,14 +11,14 @@ RUN apk add --no-cache postgresql-client redis
 COPY package*.json ./
 
 # Install all Node.js dependencies (including devDependencies)
-RUN npm ci && npm cache clean --force
+RUN npm ci --ignore-scripts && npm cache clean --force
 
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S backend -u 1001 -G nodejs
 
 # Copy application code
-COPY --chown=backend:nodejs . .
+COPY --chown=backend:nodejs package.json ./
 
 # Create logs directory
 RUN mkdir -p /app/logs && \

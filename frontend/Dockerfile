@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies (including vite for build)
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # Copy source code
 COPY src/ ./src/
