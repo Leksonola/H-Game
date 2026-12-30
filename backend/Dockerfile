@@ -18,7 +18,7 @@ RUN addgroup -g 1001 -S nodejs && \
     adduser -S backend -u 1001 -G nodejs
 
 # Copy application code
-COPY --chown=backend:nodejs . .
+COPY --chown=backend:nodejs package.json ./
 
 # Create logs directory
 RUN mkdir -p /app/logs && \
