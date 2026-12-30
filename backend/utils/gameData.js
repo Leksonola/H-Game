@@ -370,7 +370,7 @@ class GameDataGenerator {
    */
   static getCategories() {
     const categories = [...new Set(emojiPairs.map((emoji) => emoji.category))];
-    return categories.sort();
+    return categories.sort((a, b) => a.localeCompare(b));
   }
 
   /**

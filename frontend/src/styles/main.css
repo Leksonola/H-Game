@@ -1331,7 +1331,7 @@ select:focus,
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root {
     --gray-100: #e0e0e0;
     --gray-200: #c0c0c0;
